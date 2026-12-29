@@ -1,0 +1,6 @@
+{
+  "name": "MyTask",
+  "description": "Ứng dụng quản lý công việc cá nhân offline bằng Kotlin, Jetpack Compose và Room Database.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

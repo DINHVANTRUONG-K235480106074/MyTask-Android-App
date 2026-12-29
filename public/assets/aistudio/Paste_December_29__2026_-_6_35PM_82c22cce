@@ -1,0 +1,1233 @@
+
+# MYTASK – COMPLETE NATIVE ANDROID APPLICATION
+
+## 1. VAI TRÒ VÀ MỤC TIÊU
+
+Bạn là một Senior Android Developer có kinh nghiệm phát triển ứng dụng Android Native bằng Kotlin, Jetpack Compose, Material Design 3, Room Database và kiến trúc MVVM.
+
+Hãy xây dựng một ứng dụng Android hoàn chỉnh tên **MyTask – Quản lý công việc cá nhân**, phục vụ bài tập môn Phát triển ứng dụng trên thiết bị di động.
+
+Tôi cần một dự án Android thực sự có thể mở trực tiếp trong Android Studio, chạy trên Android Emulator và điện thoại Android, đồng thời biên dịch được thành file APK.
+
+Ưu tiên theo thứ tự:
+
+1. Ứng dụng hoạt động đúng và ổn định.
+2. Dữ liệu được lưu bền vững trên thiết bị.
+3. Giao diện đẹp, hiện đại và dễ sử dụng.
+4. Mã nguồn rõ ràng, dễ hiểu, dễ bảo trì.
+5. Dễ dàng biên dịch và xuất APK.
+
+Không tạo bản mô phỏng chỉ có giao diện. Mọi nút bấm và chức năng được yêu cầu phải hoạt động thực tế.
+
+---
+
+## 2. CÁC RÀNG BUỘC BẮT BUỘC
+
+### 2.1. Công nghệ
+
+- Ngôn ngữ: Kotlin.
+- Framework giao diện: Jetpack Compose.
+- Design System: Material Design 3.
+- Kiến trúc: MVVM.
+- Cơ sở dữ liệu: Room Database (SQLite).
+- Xử lý bất đồng bộ: Kotlin Coroutines.
+- Theo dõi dữ liệu: Kotlin Flow và StateFlow.
+- Android SDK tối thiểu: API 26.
+- Build system: Gradle Kotlin DSL.
+- Package name: `com.example.mytask`.
+- Application ID: `com.example.mytask`.
+- Giao diện: tiếng Việt.
+- Theme mặc định: Light Mode.
+
+### 2.2. Hoạt động offline hoàn toàn
+
+Đây là yêu cầu bắt buộc và không được thay đổi.
+
+Ứng dụng phải:
+
+- Chạy hoàn toàn offline.
+- Không yêu cầu kết nối Internet khi sử dụng.
+- Không yêu cầu đăng ký hoặc đăng nhập.
+- Không yêu cầu Google Sign-In.
+- Không cần API key.
+- Không sử dụng Gemini API hoặc dịch vụ AI.
+- Không sử dụng Firebase.
+- Không sử dụng Firestore.
+- Không sử dụng Supabase.
+- Không sử dụng REST API.
+- Không sử dụng backend server.
+- Không đồng bộ dữ liệu lên đám mây.
+- Không yêu cầu quyền INTERNET trong AndroidManifest.
+- Không sử dụng analytics hoặc SDK theo dõi người dùng.
+- Không tải dữ liệu hoặc hình ảnh từ Internet khi chạy.
+
+Tất cả công việc phải được lưu trong Room Database thuộc bộ nhớ riêng của ứng dụng.
+
+Khi bật chế độ máy bay, mọi chức năng vẫn phải hoạt động bình thường.
+
+Lưu ý: Việc tải Gradle dependencies trong quá trình phát triển có thể cần Internet. Tuy nhiên, ứng dụng đã cài đặt phải sử dụng được hoàn toàn offline.
+
+### 2.3. Yêu cầu Android Native
+
+Bắt buộc tạo ứng dụng Android Native.
+
+Không sử dụng:
+
+- React.
+- React Native.
+- Flutter.
+- Next.js.
+- HTML/CSS/JavaScript làm giao diện.
+- Capacitor.
+- Cordova.
+- Ionic.
+- WebView.
+- Progressive Web App.
+
+Không tạo website rồi đóng gói thành APK.
+
+Tất cả màn hình phải được xây dựng bằng Kotlin và Jetpack Compose.
+
+---
+
+# 3. THIẾT KẾ GIAO DIỆN
+
+## 3.1. Phong cách tổng thể
+
+Thiết kế theo phong cách:
+
+**Modern Minimalist Task Manager**
+
+Ứng dụng cần có cảm giác giống một sản phẩm quản lý công việc hiện đại, chuyên nghiệp, gọn gàng và thân thiện.
+
+Yêu cầu:
+
+- Thiết kế Mobile First.
+- Giao diện sáng.
+- Nền xám trắng nhẹ.
+- Màu xanh dương làm màu chủ đạo.
+- Các thẻ bo góc.
+- Khoảng trắng hợp lý.
+- Typography rõ ràng.
+- Icon thống nhất.
+- Không có giao diện rối mắt.
+- Không sử dụng quá nhiều hiệu ứng.
+- Các thao tác chính dễ thực hiện bằng một tay.
+- Không để nội dung bị che bởi thanh trạng thái, thanh điều hướng hoặc bàn phím.
+
+Sử dụng Material 3 và Material Icons.
+
+Không cần tải hình ảnh từ Internet.
+
+## 3.2. Bảng màu
+
+Sử dụng hệ màu:
+
+| Thành phần | Màu |
+|---|---|
+| Primary | #2563EB |
+| Primary Container | #DBEAFE |
+| Background | #F8FAFC |
+| Surface | #FFFFFF |
+| Text Primary | #0F172A |
+| Text Secondary | #64748B |
+| Border | #E2E8F0 |
+| Success | #16A34A |
+| Warning | #F59E0B |
+| Error | #EF4444 |
+
+Màu mức độ ưu tiên:
+
+- Cao: đỏ.
+- Trung bình: cam.
+- Thấp: xanh lá.
+
+Sử dụng kích thước và khoảng cách theo dp/sp, phù hợp với Jetpack Compose.
+
+## 3.3. Typography và kích thước
+
+- Tiêu đề ứng dụng: 26sp, Bold.
+- Tiêu đề khu vực: 20sp, SemiBold.
+- Tên công việc: 16sp, SemiBold.
+- Nội dung: 14sp.
+- Thông tin phụ: 12–13sp.
+- Chiều cao nút chính: khoảng 52–56dp.
+- Bo góc thẻ: 16dp.
+- Bo góc nút: 12–16dp.
+- Khoảng cách lề màn hình: 16dp.
+- Khoảng cách giữa các thẻ: 12dp.
+- Vùng chạm của các nút biểu tượng: tối thiểu khoảng 48dp.
+
+Sử dụng font mặc định Android hỗ trợ tiếng Việt Unicode tốt.
+
+---
+
+# 4. MÀN HÌNH CHÍNH – HOME SCREEN
+
+Đây là màn hình quan trọng nhất.
+
+Bố cục theo thứ tự từ trên xuống dưới.
+
+## 4.1. Header
+
+Hiển thị:
+
+**MyTask**
+
+Bên dưới:
+
+"Quản lý công việc mỗi ngày"
+
+Phía bên phải có biểu tượng lịch hoặc ngày hiện tại.
+
+Ngày hiển thị theo định dạng tiếng Việt, ví dụ:
+
+"Thứ Ba, 29/12/2026"
+
+Ngày phải lấy từ hệ thống, không hardcode.
+
+## 4.2. Lời chào
+
+Hiển thị:
+
+"Hôm nay bạn có kế hoạch gì?"
+
+Bên dưới:
+
+"Quản lý công việc và hoàn thành mục tiêu của bạn."
+
+Trình bày nhẹ nhàng, không chiếm quá nhiều diện tích.
+
+## 4.3. Thẻ thống kê
+
+Thiết kế một card lớn, bo góc khoảng 20dp, sử dụng nền xanh dương.
+
+Hiển thị:
+
+- Tổng số công việc.
+- Số công việc hoàn thành.
+- Tiến độ hoàn thành theo phần trăm.
+
+Ví dụ:
+
+"Tiến độ của bạn"
+
+"5/8 công việc đã hoàn thành"
+
+"63%"
+
+Bên dưới có thanh LinearProgressIndicator.
+
+Công thức:
+
+Progress = completedTasks / totalTasks.
+
+Khi totalTasks = 0, progress = 0.
+
+Giá trị phần trăm làm tròn thành số nguyên.
+
+Số liệu lấy trực tiếp từ Room Database thông qua ViewModel.
+
+Card phải có độ tương phản tốt, dễ đọc.
+
+## 4.4. Thanh tìm kiếm
+
+Tạo Search Bar với:
+
+- Icon Search ở bên trái.
+- Placeholder: "Tìm kiếm công việc..."
+- Icon X để xóa nhanh nội dung khi đang nhập.
+
+Yêu cầu:
+
+- Tìm kiếm theo tên công việc.
+- Không phân biệt chữ hoa và chữ thường.
+- Tìm kiếm theo nội dung nhập vào.
+- Không cần nhấn nút tìm kiếm.
+- Kết quả cập nhật tự động.
+- Tìm kiếm hoạt động kết hợp với bộ lọc trạng thái.
+- Không được làm mất hoặc thay đổi dữ liệu gốc.
+
+## 4.5. Bộ lọc trạng thái
+
+Hiển thị ba lựa chọn nằm ngang:
+
+**Tất cả | Cần làm | Hoàn thành**
+
+Thiết kế dạng Segmented Buttons hoặc Filter Chips.
+
+Trạng thái đang được chọn:
+
+- Có nền xanh nhạt.
+- Chữ xanh đậm.
+- Có dấu hiệu phân biệt rõ ràng.
+
+Quy tắc:
+
+- Tất cả: toàn bộ công việc.
+- Cần làm: `isCompleted = false`.
+- Hoàn thành: `isCompleted = true`.
+
+Mặc định chọn "Tất cả".
+
+Khi thay đổi bộ lọc, cập nhật danh sách ngay, không tải lại Activity.
+
+## 4.6. Danh sách công việc
+
+Hiển thị bằng LazyColumn.
+
+Mỗi công việc được trình bày dưới dạng Task Card.
+
+Cấu trúc mỗi card:
+
+**Bên trái:**
+
+- Checkbox hình tròn hoặc Material Checkbox.
+
+**Ở giữa:**
+
+- Tên công việc.
+- Mô tả ngắn tối đa hai dòng.
+- Ngày hết hạn nếu có.
+- Nhãn mức độ ưu tiên.
+
+**Bên phải:**
+
+- Nút menu ba chấm.
+
+Ví dụ nội dung:
+
+Tên: "Hoàn thành bài tập Android"
+
+Mô tả: "Xây dựng ứng dụng quản lý công việc MyTask"
+
+Hạn: "30/12/2026"
+
+Ưu tiên: "Cao"
+
+Yêu cầu:
+
+- Card có nền trắng.
+- Bo góc 16dp.
+- Border nhẹ hoặc elevation thấp.
+- Nội dung không bị tràn màn hình.
+- Khi mô tả dài, tự động rút gọn bằng dấu ba chấm.
+- Tên công việc có thể hiển thị tối đa hai dòng.
+- Các icon căn chỉnh đồng đều.
+
+### Trạng thái hoàn thành
+
+Khi công việc hoàn thành:
+
+- Checkbox được chọn.
+- Tên công việc có gạch ngang.
+- Tên chuyển sang màu xám.
+- Cập nhật tiến độ và thống kê.
+- Công việc được sắp xếp xuống nhóm hoàn thành.
+
+Khi bỏ chọn, khôi phục trạng thái bình thường.
+
+Không thêm hiệu ứng gây giật hoặc làm mất vị trí cuộn không cần thiết.
+
+## 4.7. Menu thao tác
+
+Nhấn biểu tượng ba chấm của một công việc sẽ mở DropdownMenu với hai mục:
+
+- Chỉnh sửa.
+- Xóa.
+
+"Chỉnh sửa" có icon Edit.
+
+"Xóa" có icon Delete và màu đỏ.
+
+Menu phải đóng sau khi chọn thao tác.
+
+## 4.8. Nút thêm công việc
+
+Sử dụng FloatingActionButton.
+
+- Icon dấu cộng.
+- Màu nền xanh dương.
+- Icon màu trắng.
+- Vị trí góc dưới bên phải.
+- Có khoảng cách an toàn với thanh điều hướng hệ thống.
+
+Khi nhấn, mở màn hình thêm công việc.
+
+---
+
+# 5. MÀN HÌNH THÊM CÔNG VIỆC
+
+Tên màn hình:
+
+**Thêm công việc**
+
+Sử dụng Scaffold và TopAppBar.
+
+Bên trái có nút quay lại.
+
+Phần nội dung bao gồm:
+
+## 5.1. Tên công việc
+
+OutlinedTextField:
+
+Label: "Tên công việc"
+
+Placeholder: "Nhập tên công việc..."
+
+Bắt buộc nhập.
+
+Quy tắc:
+
+- Loại bỏ khoảng trắng dư ở đầu và cuối.
+- Không cho phép chuỗi chỉ chứa khoảng trắng.
+- Giới hạn độ dài hợp lý, ví dụ tối đa 150 ký tự.
+- Nếu không hợp lệ, hiển thị thông báo:
+  "Vui lòng nhập tên công việc".
+
+## 5.2. Mô tả
+
+OutlinedTextField nhiều dòng.
+
+Label: "Mô tả"
+
+Placeholder: "Nhập nội dung chi tiết..."
+
+Không bắt buộc.
+
+Hiển thị khoảng 3–5 dòng.
+
+Giới hạn tối đa 1.000 ký tự.
+
+## 5.3. Ngày hết hạn
+
+Hiển thị một trường chọn ngày.
+
+Label: "Ngày hết hạn"
+
+Khi nhấn, mở Material 3 DatePicker.
+
+Yêu cầu:
+
+- Có thể không chọn ngày hết hạn.
+- Cho phép chọn ngày hiện tại và tương lai.
+- Hiển thị theo định dạng dd/MM/yyyy.
+- Có nút xóa ngày đã chọn.
+- Lưu ngày theo dạng Long? trong database.
+- Chuẩn hóa ngày theo múi giờ địa phương để tránh sai lệch ngày khi hiển thị.
+- Không sử dụng chuỗi ngày làm định dạng lưu trữ chính.
+
+Nếu người dùng không chọn ngày, lưu null.
+
+## 5.4. Mức độ ưu tiên
+
+Label:
+
+"Mức độ ưu tiên"
+
+Hiển thị ba lựa chọn:
+
+- Thấp.
+- Trung bình.
+- Cao.
+
+Sử dụng Segmented Buttons hoặc Radio Buttons với giao diện hiện đại.
+
+Mặc định chọn "Trung bình".
+
+Mỗi lựa chọn có màu trạng thái phù hợp.
+
+Giá trị lưu trong database phải ổn định, không phụ thuộc trực tiếp vào chuỗi hiển thị tiếng Việt.
+
+Có thể sử dụng enum hoặc mã giá trị:
+
+- LOW.
+- MEDIUM.
+- HIGH.
+
+## 5.5. Nút lưu
+
+Nút lớn ở cuối màn hình.
+
+Nội dung:
+
+"Lưu công việc"
+
+Màu xanh dương.
+
+Chiều rộng gần bằng chiều rộng màn hình.
+
+Khi nhấn:
+
+1. Kiểm tra dữ liệu đầu vào.
+2. Ngăn thao tác lưu trùng lặp.
+3. Tạo TaskEntity.
+4. Ghi dữ liệu thông qua Repository và Room DAO.
+5. Chờ thao tác lưu hoàn tất.
+6. Hiển thị thông báo thành công phù hợp.
+7. Quay về Home.
+8. Danh sách tự cập nhật.
+
+Nếu ghi dữ liệu thất bại, hiển thị thông báo lỗi và giữ lại nội dung biểu mẫu.
+
+Không điều hướng về Home trước khi chắc chắn dữ liệu đã lưu thành công.
+
+---
+
+# 6. MÀN HÌNH CHỈNH SỬA
+
+Sử dụng lại TaskFormScreen.
+
+Tiêu đề:
+
+"Chỉnh sửa công việc"
+
+Khi mở màn hình:
+
+- Nhận ID công việc.
+- Đọc công việc tương ứng từ Room.
+- Điền thông tin hiện tại vào biểu mẫu.
+
+Cho phép sửa:
+
+- Tên.
+- Mô tả.
+- Ngày hết hạn.
+- Mức độ ưu tiên.
+
+Nút lưu đổi thành:
+
+"Lưu thay đổi"
+
+Khi lưu:
+
+- Cập nhật đúng bản ghi theo ID.
+- Không tạo công việc mới.
+- Giữ nguyên createdAt.
+- Giữ nguyên isCompleted nếu người dùng không thay đổi trạng thái ở màn hình chính.
+- Đảm bảo dữ liệu không bị ghi đè bởi trạng thái cũ nếu checkbox đã thay đổi trong lúc chỉnh sửa.
+
+Nếu ID không tồn tại, hiển thị lỗi bằng tiếng Việt và cho phép quay lại.
+
+---
+
+# 7. XÓA CÔNG VIỆC
+
+Khi người dùng nhấn "Xóa":
+
+Hiển thị AlertDialog.
+
+Tiêu đề:
+
+"Xóa công việc?"
+
+Nội dung:
+
+"Bạn có chắc chắn muốn xóa công việc này không? Hành động này không thể hoàn tác."
+
+Hai nút:
+
+- Hủy.
+- Xóa.
+
+Nút Xóa có màu đỏ.
+
+Khi xác nhận:
+
+- Xóa công việc theo ID.
+- Sử dụng Room DAO.
+- Cập nhật danh sách tự động.
+- Cập nhật thống kê.
+- Hiển thị Snackbar "Đã xóa công việc".
+
+Nếu nhấn Hủy:
+
+- Đóng Dialog.
+- Không thay đổi dữ liệu.
+
+Không xóa ngay lập tức khi chỉ nhấn vào menu.
+
+---
+
+# 8. TRẠNG THÁI DANH SÁCH TRỐNG
+
+Ứng dụng cần xử lý ba trường hợp.
+
+### 8.1. Chưa tạo công việc nào
+
+Hiển thị icon Task hoặc Checklist.
+
+Tiêu đề:
+
+"Chưa có công việc nào"
+
+Mô tả:
+
+"Hãy thêm công việc đầu tiên để bắt đầu nhé!"
+
+Có nút:
+
+"Thêm công việc"
+
+### 8.2. Không có công việc phù hợp với bộ lọc
+
+Hiển thị:
+
+"Không có công việc phù hợp"
+
+Mô tả:
+
+"Hãy thử chọn trạng thái khác."
+
+### 8.3. Tìm kiếm không có kết quả
+
+Hiển thị:
+
+"Không tìm thấy công việc"
+
+Mô tả:
+
+"Thử tìm kiếm bằng từ khóa khác nhé!"
+
+Không hiển thị màn hình trắng hoàn toàn.
+
+---
+
+# 9. CƠ SỞ DỮ LIỆU ROOM
+
+Sử dụng Room làm nguồn dữ liệu duy nhất cho danh sách công việc.
+
+Tạo bảng:
+
+`tasks`
+
+Cấu trúc:
+
+| Field | Type | Constraint |
+|---|---|---|
+| id | Long | Primary Key, autoGenerate |
+| title | String | Not null |
+| description | String | Not null, default "" |
+| dueDate | Long? | Nullable |
+| priority | String | Not null |
+| isCompleted | Boolean | Not null |
+| createdAt | Long | Not null |
+
+Tạo Entity với tên:
+
+`TaskEntity`
+
+Database:
+
+`TaskDatabase`
+
+DAO:
+
+`TaskDao`
+
+Repository:
+
+`TaskRepository`
+
+Yêu cầu DAO có các thao tác:
+
+- insertTask
+- updateTask
+- deleteTask
+- getTaskById
+- observeAllTasks
+
+Sử dụng suspend functions cho các thao tác ghi.
+
+Sử dụng Flow để theo dõi danh sách công việc.
+
+Đảm bảo:
+
+- Không có truy vấn database trên main thread.
+- Không sử dụng `allowMainThreadQueries()`.
+- Không xóa database mỗi lần khởi động.
+- Không tự động reset dữ liệu.
+- Không dùng destructive migration.
+- Khi thay đổi schema trong tương lai, sử dụng migration phù hợp.
+
+Database là nguồn dữ liệu chính thức, không phải danh sách giả trong ViewModel.
+
+---
+
+# 10. KIẾN TRÚC MVVM
+
+Tổ chức theo hướng:
+
+**Jetpack Compose UI → ViewModel → Repository → Room DAO → SQLite**
+
+### UI Layer
+
+Chịu trách nhiệm:
+
+- Hiển thị màn hình.
+- Hiển thị danh sách.
+- Nhận thao tác người dùng.
+- Hiển thị loading, lỗi và thông báo.
+- Điều hướng.
+
+Không thực hiện truy vấn database trực tiếp trong Composable.
+
+### ViewModel Layer
+
+Chịu trách nhiệm:
+
+- Quản lý UI state.
+- Thực hiện thêm, sửa, xóa.
+- Cập nhật trạng thái hoàn thành.
+- Quản lý bộ lọc.
+- Quản lý tìm kiếm.
+- Tính thống kê.
+- Xử lý coroutine.
+- Gọi Repository.
+
+Sử dụng StateFlow hoặc cơ chế state phù hợp.
+
+State phải được quản lý theo hướng đơn nhất, tránh dữ liệu không đồng bộ.
+
+### Repository Layer
+
+Chịu trách nhiệm:
+
+- Làm việc với DAO.
+- Cung cấp dữ liệu cho ViewModel.
+- Đóng gói thao tác CRUD.
+- Không phụ thuộc giao diện.
+
+### Database Layer
+
+Chịu trách nhiệm:
+
+- Lưu trữ bền vững.
+- Truy vấn.
+- Thêm.
+- Sửa.
+- Xóa.
+
+Có thể dùng ViewModel Factory hoặc cơ chế dependency injection thủ công đơn giản.
+
+Không bắt buộc sử dụng Hilt vì dự án nhỏ.
+
+---
+
+# 11. QUY TẮC XỬ LÝ DỮ LIỆU
+
+## 11.1. Sắp xếp
+
+Mặc định:
+
+1. Công việc chưa hoàn thành ở trên.
+2. Công việc đã hoàn thành ở dưới.
+3. Trong mỗi nhóm, công việc mới tạo nằm trên.
+
+Sắp xếp ổn định theo createdAt giảm dần và ID giảm dần khi cần.
+
+## 11.2. Lọc và tìm kiếm
+
+Kết quả hiển thị là sự kết hợp của:
+
+- Danh sách thực tế từ Room.
+- Trạng thái bộ lọc.
+- Từ khóa tìm kiếm.
+
+Có thể dùng combine với Flow hoặc cơ chế reactive tương đương.
+
+Không thay đổi dữ liệu trong Room khi người dùng chỉ thay đổi bộ lọc.
+
+## 11.3. Thống kê
+
+Tính từ toàn bộ danh sách công việc.
+
+Không tính từ danh sách đã được lọc.
+
+Gồm:
+
+- totalTasks.
+- completedTasks.
+- pendingTasks.
+- completionPercentage.
+
+Tất cả phải cập nhật khi thêm, sửa, xóa hoặc thay đổi trạng thái.
+
+## 11.4. Tính bền vững
+
+Kiểm thử:
+
+- Đóng và mở ứng dụng.
+- Force Stop rồi mở lại.
+- Chuyển ứng dụng sang nền rồi quay lại.
+- Khởi động lại điện thoại.
+
+Dữ liệu đã lưu phải tồn tại.
+
+Không dùng SharedPreferences làm cơ sở dữ liệu công việc.
+
+Không lưu công việc chỉ trong bộ nhớ.
+
+## 11.5. Xử lý lỗi
+
+Ứng dụng phải xử lý các trường hợp:
+
+- Tên công việc trống.
+- Tên công việc quá dài.
+- Mô tả quá dài.
+- Công việc không tồn tại.
+- Nhấn lưu nhiều lần.
+- Database insert thất bại.
+- Database update thất bại.
+- Database delete thất bại.
+- Danh sách trống.
+- Tìm kiếm không có kết quả.
+
+Không để ứng dụng crash trong các tình huống thông thường.
+
+---
+
+# 12. ĐIỀU HƯỚNG
+
+Ứng dụng chỉ cần hai màn hình:
+
+1. HomeScreen.
+2. TaskFormScreen.
+
+Dùng TaskFormScreen cho hai chế độ:
+
+- Add.
+- Edit.
+
+Có thể sử dụng Navigation Compose.
+
+Yêu cầu:
+
+- Nhấn Back hoạt động đúng.
+- Quay lại Home không tạo nhiều Activity trùng lặp.
+- Không tạo nhiều màn hình không cần thiết.
+- Điều hướng phải giữ được dữ liệu đã lưu.
+- Khi quay lại từ màn hình thêm công việc mà chưa lưu, không tự động tạo công việc.
+- Khi xoay màn hình hoặc Activity được tạo lại, ứng dụng không crash.
+
+---
+
+# 13. TỔ CHỨC MÃ NGUỒN
+
+Tạo dự án có cấu trúc tương tự:
+
+```text
+MyTask/
+├── settings.gradle.kts
+├── build.gradle.kts
+├── gradle.properties
+├── gradlew
+├── gradlew.bat
+├── gradle/
+│   └── wrapper/
+│       ├── gradle-wrapper.jar
+│       └── gradle-wrapper.properties
+│
+└── app/
+    ├── build.gradle.kts
+    └── src/
+        └── main/
+            ├── AndroidManifest.xml
+            ├── java/com/example/mytask/
+            │   ├── MainActivity.kt
+            │   ├── MyTaskApplication.kt
+            │   │
+            │   ├── data/
+            │   │   ├── local/
+            │   │   │   ├── TaskEntity.kt
+            │   │   │   ├── TaskDao.kt
+            │   │   │   └── TaskDatabase.kt
+            │   │   └── repository/
+            │   │       └── TaskRepository.kt
+            │   │
+            │   ├── ui/
+            │   │   ├── screens/
+            │   │   │   ├── HomeScreen.kt
+            │   │   │   └── TaskFormScreen.kt
+            │   │   ├── components/
+            │   │   │   ├── TaskCard.kt
+            │   │   │   ├── StatisticsCard.kt
+            │   │   │   └── EmptyState.kt
+            │   │   └── theme/
+            │   │       ├── Color.kt
+            │   │       ├── Theme.kt
+            │   │       └── Type.kt
+            │   │
+            │   └── viewmodel/
+            │       └── TaskViewModel.kt
+            │
+            └── res/
+                ├── drawable/
+                ├── mipmap-*/
+                └── values/
+                    ├── strings.xml
+                    └── themes.xml
+```
+
+Được phép điều chỉnh cấu trúc nếu cần để bảo đảm dự án biên dịch.
+
+Không tạo file rỗng chỉ để có tên trong cấu trúc.
+
+Tất cả file được sử dụng phải có nội dung hoàn chỉnh.
+
+---
+
+# 14. CẤU HÌNH ANDROID STUDIO VÀ GRADLE
+
+Yêu cầu cấu hình Gradle đúng và đầy đủ.
+
+Bao gồm:
+
+- Android application plugin.
+- Kotlin Android plugin.
+- Kotlin Compose Compiler plugin tương thích.
+- Room dependencies.
+- KSP nếu dùng Room annotation processing.
+- Compose BOM.
+- Material 3.
+- Lifecycle ViewModel.
+- Lifecycle Compose.
+- Navigation Compose nếu có sử dụng.
+- Kotlin Coroutines.
+- AndroidX Core.
+
+Sử dụng các phiên bản thư viện ổn định, tương thích với nhau và có thể truy xuất từ Google Maven hoặc Maven Central.
+
+Không sử dụng phiên bản dependency không tồn tại.
+
+Không khai báo thư viện không cần thiết.
+
+Phải hỗ trợ:
+
+- Gradle Sync.
+- Debug Build.
+- Run trên Android Emulator.
+- Build APK.
+
+Yêu cầu `AndroidManifest.xml`:
+
+- Khai báo MainActivity.
+- Có launcher activity.
+- Có nhãn MyTask.
+- Có icon ứng dụng.
+- Sử dụng theme phù hợp.
+- Không có INTERNET permission.
+- Không có quyền truy cập nhạy cảm không cần thiết.
+
+---
+
+# 15. ICON ỨNG DỤNG
+
+Thiết kế launcher icon đơn giản:
+
+- Nền xanh dương.
+- Biểu tượng danh sách công việc hoặc checklist.
+- Màu trắng.
+- Phong cách tối giản.
+- Phù hợp với Android Adaptive Icon.
+
+Tạo bằng VectorDrawable hoặc tài nguyên Android phù hợp.
+
+Không cần tải ảnh từ Internet.
+
+Tên hiển thị bên dưới icon:
+
+"MyTask"
+
+---
+
+# 16. TRẢI NGHIỆM NGƯỜI DÙNG
+
+### 16.1. Phản hồi thao tác
+
+Sử dụng Snackbar hoặc thông báo phù hợp:
+
+- "Đã thêm công việc"
+- "Đã cập nhật công việc"
+- "Đã xóa công việc"
+- "Không thể lưu công việc. Vui lòng thử lại."
+
+Không lạm dụng Toast.
+
+### 16.2. Bàn phím
+
+- Tự động hiển thị bàn phím khi nhập liệu phù hợp.
+- Có nút Done trên bàn phím.
+- Không để bàn phím che nút Lưu.
+- Có thể cuộn biểu mẫu khi bàn phím xuất hiện.
+
+### 16.3. Giao diện thích ứng
+
+Hỗ trợ điện thoại Android kích thước phổ biến.
+
+Không hardcode chiều cao hoặc chiều rộng toàn màn hình theo một thiết bị duy nhất.
+
+Sử dụng:
+
+- Modifier.fillMaxWidth().
+- Modifier.padding().
+- WindowInsets.
+- LazyColumn hoặc verticalScroll khi phù hợp.
+
+Hỗ trợ font scaling ở mức thông dụng mà không cắt mất nội dung quan trọng.
+
+### 16.4. Ngôn ngữ
+
+Toàn bộ nội dung người dùng nhìn thấy phải là tiếng Việt.
+
+Bao gồm:
+
+- Tên màn hình.
+- Nút bấm.
+- Nhãn dữ liệu.
+- Thông báo lỗi.
+- Hộp thoại.
+- Trạng thái trống.
+- Ngày tháng.
+- Snackbar.
+
+Đưa các chuỗi giao diện vào `strings.xml` nếu phù hợp.
+
+Không để xuất hiện các chữ như "Submit", "Cancel", "Task Name" hoặc "Save" trên giao diện.
+
+---
+
+# 17. KIỂM THỬ BẮT BUỘC
+
+Hãy kiểm thử các chức năng sau:
+
+| STT | Tình huống | Kết quả mong đợi |
+|---|---|---|
+| 1 | Mở ứng dụng lần đầu | Danh sách trống |
+| 2 | Thêm công việc | Lưu thành công |
+| 3 | Thêm tên trống | Hiển thị lỗi |
+| 4 | Thêm tên toàn khoảng trắng | Không cho lưu |
+| 5 | Chỉnh sửa công việc | Cập nhật đúng ID |
+| 6 | Đánh dấu hoàn thành | Trạng thái thay đổi |
+| 7 | Bỏ đánh dấu | Trở lại chưa hoàn thành |
+| 8 | Lọc Cần làm | Chỉ hiện việc chưa xong |
+| 9 | Lọc Hoàn thành | Chỉ hiện việc đã xong |
+| 10 | Lọc Tất cả | Hiện toàn bộ |
+| 11 | Tìm kiếm | Kết quả chính xác |
+| 12 | Tìm kiếm kết hợp lọc | Hoạt động đúng |
+| 13 | Hủy thao tác xóa | Dữ liệu giữ nguyên |
+| 14 | Xác nhận xóa | Xóa đúng công việc |
+| 15 | Đóng và mở lại | Dữ liệu vẫn còn |
+| 16 | Bật chế độ máy bay | Ứng dụng vẫn chạy |
+| 17 | Thay đổi dữ liệu | Thống kê cập nhật |
+| 18 | Không có công việc | Hiển thị Empty State |
+| 19 | Nhấn lưu liên tục | Không thêm bản ghi trùng |
+| 20 | Chọn ngày hết hạn | Lưu và hiển thị đúng ngày |
+
+Nếu môi trường có Android Emulator và công cụ Gradle, hãy chạy kiểm thử thực tế.
+
+Phân biệt rõ:
+
+- Đã kiểm thử thực tế.
+- Đã kiểm tra mã nguồn nhưng chưa chạy.
+- Chưa kiểm thử.
+
+Không được tự tuyên bố mọi chức năng hoạt động nếu chưa kiểm tra.
+
+---
+
+# 18. YÊU CẦU BUILD APK
+
+Mục tiêu là tạo được APK Debug có thể cài trên Android.
+
+Dự án phải hỗ trợ lệnh:
+
+`./gradlew assembleDebug`
+
+Trên Windows:
+
+`gradlew.bat assembleDebug`
+
+Kết quả mong đợi:
+
+`app/build/outputs/apk/debug/app-debug.apk`
+
+Nếu có khả năng thực thi build:
+
+1. Kiểm tra Gradle Sync.
+2. Chạy assembleDebug.
+3. Đọc lỗi nếu build thất bại.
+4. Sửa lỗi Kotlin.
+5. Sửa dependency conflicts.
+6. Sửa lỗi resources.
+7. Sửa lỗi AndroidManifest.
+8. Build lại đến khi thành công hoặc nêu rõ trở ngại chưa xử lý được.
+
+Không được kết luận build thành công chỉ dựa vào việc mã nguồn trông hợp lệ.
+
+Nếu môi trường có khả năng tạo file APK, hãy cung cấp APK.
+
+Nếu không thể tạo APK trực tiếp, hãy cung cấp đầy đủ dự án Android Studio để tôi tự build.
+
+---
+
+# 19. GIỚI HẠN PHẠM VI
+
+Đây là ứng dụng dành cho bài tập môn học, không phải sản phẩm thương mại quy mô lớn.
+
+Không thêm các chức năng sau:
+
+- Đăng nhập.
+- Đăng ký.
+- Tài khoản người dùng.
+- Đồng bộ Cloud.
+- Firebase.
+- Gemini AI.
+- API bên ngoài.
+- Chatbot.
+- Thanh toán.
+- Quảng cáo.
+- Push Notifications.
+- Widget màn hình chính.
+- Đính kèm hình ảnh.
+- Lịch đồng bộ.
+- Quản lý nhóm.
+- Phân quyền người dùng.
+- Xuất PDF hoặc Excel.
+
+Không tự ý mở rộng dự án sang các tính năng không được yêu cầu.
+
+Ưu tiên hoàn thiện tốt các chức năng quản lý công việc cơ bản.
+
+---
+
+# 20. QUY TRÌNH TRIỂN KHAI
+
+Hãy thực hiện theo trình tự:
+
+### Giai đoạn 1: Khởi tạo dự án
+
+- Tạo cấu trúc Android Studio.
+- Cấu hình Gradle.
+- Tạo MainActivity.
+- Tạo theme Material 3.
+- Đảm bảo ứng dụng khởi động được.
+
+### Giai đoạn 2: Database
+
+- Tạo TaskEntity.
+- Tạo TaskDao.
+- Tạo TaskDatabase.
+- Tạo TaskRepository.
+- Kết nối Room với ViewModel.
+
+### Giai đoạn 3: Chức năng
+
+- Hiển thị danh sách.
+- Thêm công việc.
+- Chỉnh sửa.
+- Xóa.
+- Đánh dấu hoàn thành.
+- Lọc trạng thái.
+- Tìm kiếm.
+- Thống kê.
+
+### Giai đoạn 4: Giao diện
+
+- Hoàn thiện HomeScreen.
+- Hoàn thiện TaskFormScreen.
+- Hoàn thiện TaskCard.
+- Hoàn thiện StatisticsCard.
+- Thêm Empty State.
+- Thêm Snackbar.
+- Xử lý keyboard và WindowInsets.
+
+### Giai đoạn 5: Kiểm tra
+
+- Kiểm tra CRUD.
+- Kiểm tra lưu trữ offline.
+- Kiểm tra toàn bộ màn hình.
+- Kiểm tra lỗi và trạng thái biên.
+- Kiểm tra Gradle và build APK.
+
+Nếu công cụ hỗ trợ thao tác trực tiếp với dự án, hãy tạo và chỉnh sửa các file thực tế, không chỉ mô tả cách thực hiện.
+
+---
+
+# 21. KẾT QUẢ CẦN BÀN GIAO
+
+Tôi muốn nhận được:
+
+**1. Dự án Android Native hoàn chỉnh**
+
+Có đầy đủ mã nguồn Kotlin và các file cấu hình.
+
+**2. Giao diện hoàn chỉnh**
+
+Gồm HomeScreen và TaskFormScreen.
+
+**3. Chức năng thực tế**
+
+Thêm, xem, sửa, xóa, hoàn thành, lọc và tìm kiếm công việc.
+
+**4. Room Database**
+
+Lưu trữ hoàn toàn trên thiết bị.
+
+**5. Hướng dẫn chạy**
+
+Hướng dẫn ngắn gọn:
+
+- Mở dự án trong Android Studio.
+- Gradle Sync.
+- Chạy trên Android Emulator.
+- Chạy trên điện thoại.
+- Build APK.
+
+**6. Báo cáo kỹ thuật ngắn**
+
+Giải thích:
+
+- Công nghệ sử dụng.
+- Cấu trúc dự án.
+- Kiến trúc MVVM.
+- Cách Room lưu dữ liệu.
+- Luồng xử lý thêm, sửa, xóa.
+- Kết quả kiểm thử.
+- Những vấn đề còn tồn tại.
+
+---
+
+# 22. TIÊU CHÍ HOÀN THÀNH
+
+Chỉ xem dự án hoàn chỉnh khi:
+
+- Là ứng dụng Android Native bằng Kotlin.
+- Sử dụng Jetpack Compose.
+- Có giao diện hoàn toàn tiếng Việt.
+- Có đủ chức năng quản lý công việc.
+- Dữ liệu lưu thật bằng Room.
+- Không yêu cầu tài khoản.
+- Không yêu cầu API key.
+- Không cần Internet khi sử dụng.
+- Không có dependency hoặc cấu hình còn thiếu.
+- Có thể mở trong Android Studio.
+- Có khả năng biên dịch thành APK.
+- Không có nút bấm giả.
+- Không có dữ liệu mẫu bắt buộc.
+- Không có màn hình chưa hoàn thiện.
+
+**YÊU CẦU CUỐI CÙNG:**
+
+Hãy bắt đầu xây dựng ứng dụng MyTask ngay bây giờ.
+
+Tạo dự án Android Native thực tế với đầy đủ file mã nguồn, giao diện, cơ sở dữ liệu và chức năng.
+
+Không chỉ trả lời bằng bản kế hoạch hoặc mô tả.
+
+Không chuyển sang ứng dụng web.
+
+Không thêm đăng nhập, Firebase hoặc API key.
+
+Ưu tiên dự án đơn giản, đẹp, ổn định và có thể build APK thành công trong Android Studio.

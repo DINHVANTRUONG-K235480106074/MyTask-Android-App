@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">MyTask</string>
+    <string name="app_subtitle">Quản lý công việc mỗi ngày</string>
+    <string name="greeting_title">Hôm nay bạn có kế hoạch gì?</string>
+    <string name="greeting_subtitle">Quản lý công việc và hoàn thành mục tiêu của bạn.</string>
+
+    <string name="stats_title">Tiến độ của bạn</string>
+    <string name="stats_completed_format">%1$d/%2$d công việc đã hoàn thành</string>
+    <string name="stats_pending_format">%1$d việc cần làm</string>
+    <string name="stats_percent_format">%1$d%%</string>
+
+    <string name="search_placeholder">Tìm kiếm công việc…</string>
+    <string name="cd_search_icon">Tìm kiếm</string>
+    <string name="cd_clear_search">Xóa từ khóa tìm kiếm</string>
+    <string name="cd_calendar_icon">Ngày hiện tại</string>
+    <string name="cd_back">Quay lại</string>
+    <string name="cd_add_task">Thêm công việc</string>
+    <string name="cd_task_menu">Tùy chọn công việc</string>
+    <string name="cd_task_checkbox">Đánh dấu hoàn thành</string>
+    <string name="cd_pick_date">Chọn ngày hết hạn</string>
+    <string name="cd_clear_date">Xóa ngày hết hạn</string>
+
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_pending">Cần làm</string>
+    <string name="filter_completed">Hoàn thành</string>
+
+    <string name="menu_edit">Chỉnh sửa</string>
+    <string name="menu_delete">Xóa</string>
+
+    <string name="due_date_prefix">Hạn: %1$s</string>
+    <string name="priority_prefix">Ưu tiên: %1$s</string>
+    <string name="priority_low">Thấp</string>
+    <string name="priority_medium">Trung bình</string>
+    <string name="priority_high">Cao</string>
+
+    <string name="screen_add_task">Thêm công việc</string>
+    <string name="screen_edit_task">Chỉnh sửa công việc</string>
+
+    <string name="field_title_label">Tên công việc</string>
+    <string name="field_title_placeholder">Nhập tên công việc…</string>
+    <string name="field_description_label">Mô tả</string>
+    <string name="field_description_placeholder">Nhập nội dung chi tiết…</string>
+    <string name="field_due_date_label">Ngày hết hạn</string>
+    <string name="field_due_date_placeholder">Chưa chọn ngày hết hạn</string>
+    <string name="field_priority_label">Mức độ ưu tiên</string>
+    <string name="char_counter_format">%1$d/%2$d</string>
+
+    <string name="action_save_task">Lưu công việc</string>
+    <string name="action_save_changes">Lưu thay đổi</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_confirm">Xác nhận</string>
+    <string name="action_delete">Xóa</string>
+    <string name="action_add_task">Thêm công việc</string>
+    <string name="action_go_back">Quay lại</string>
+
+    <string name="error_empty_title">Vui lòng nhập tên công việc</string>
+    <string name="error_title_too_long">Tên công việc tối đa %1$d ký tự</string>
+    <string name="error_description_too_long">Mô tả tối đa %1$d ký tự</string>
+    <string name="error_task_not_found">Không tìm thấy công việc cần chỉnh sửa.</string>
+    <string name="error_save_failed">Không thể lưu công việc. Vui lòng thử lại.</string>
+    <string name="error_delete_failed">Không thể xóa công việc. Vui lòng thử lại.</string>
+    <string name="error_update_status_failed">Không thể cập nhật trạng thái công việc.</string>
+    <string name="loading_task">Đang tải công việc…</string>
+
+    <string name="msg_task_added">Đã thêm công việc</string>
+    <string name="msg_task_updated">Đã cập nhật công việc</string>
+    <string name="msg_task_deleted">Đã xóa công việc</string>
+
+    <string name="delete_dialog_title">Xóa công việc?</string>
+    <string name="delete_dialog_message">Bạn có chắc chắn muốn xóa công việc này không? Hành động này không thể hoàn tác.</string>
+
+    <string name="empty_no_tasks_title">Chưa có công việc nào</string>
+    <string name="empty_no_tasks_desc">Hãy thêm công việc đầu tiên để bắt đầu nhé!</string>
+    <string name="empty_filter_title">Không có công việc phù hợp</string>
+    <string name="empty_filter_desc">Hãy thử chọn trạng thái khác.</string>
+    <string name="empty_search_title">Không tìm thấy công việc</string>
+    <string name="empty_search_desc">Thử tìm kiếm bằng từ khóa khác nhé!</string>
+
+    <string name="date_picker_title">Chọn ngày hết hạn</string>
+    <string name="date_picker_headline">Ngày hết hạn</string>
+</resources>
